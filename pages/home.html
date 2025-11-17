@@ -1,67 +1,87 @@
-<div class="home-container">
-  <!-- Top Navbar -->
-  <div class="navbar">
-    <div class="navbar-bg"></div>
-    <div class="navbar-inner">
-      <div class="title">SIMARSIP</div>
-    </div>
-  </div>
-
-  <!-- Scrollable page content -->
-  <div class="page-content">
-    <div class="block-title">Menu Utama</div>
-    
-    <div class="list no-hairlines-md">
-      <ul>
-        <li>
-          <a href="#" class="item-link list-button menu-item" data-menu="barang">
-            <div class="item-content">
-              <div class="item-media">📦</div>
-              <div class="item-inner">
-                <div class="item-title">Peminjaman Barang</div>
-                <div class="item-text">Ajukan permohonan peminjaman barang</div>
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="item-link list-button menu-item" data-menu="ruangan">
-            <div class="item-content">
-              <div class="item-media">🏢</div>
-              <div class="item-inner">
-                <div class="item-title">Peminjaman Ruangan</div>
-                <div class="item-text">Pesan ruangan untuk kegiatan organisasi</div>
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="item-link list-button menu-item" data-menu="dispensasi">
-            <div class="item-content">
-              <div class="item-media">📄</div>
-              <div class="item-inner">
-                <div class="item-title">Pengajuan Dispensasi</div>
-                <div class="item-text">Ajukan surat dispensasi akademik</div>
-              </div>
-            </div>
-          </a>
-        </li>
-      </ul>
+<div class="page-wrapper">
+  <div class="page-content" style="padding: 20px;">
+    <!-- Welcome Card -->
+    <div class="card">
+      <h2 style="margin-top: 0; color: #333;">Selamat datang! 👋</h2>
+      <p style="color: #666; margin-bottom: 0;">Pilih layanan yang ingin Anda gunakan di bawah ini.</p>
     </div>
 
-    <div class="block-title">Riwayat Pengajuan</div>
-    <div class="list no-hairlines-md">
-      <ul>
-        <li>
-          <a href="#" class="item-link list-button">
-            <div class="item-content">
-              <div class="item-inner">
-                <div class="item-title">Belum ada riwayat pengajuan</div>
-              </div>
-            </div>
-          </a>
-        </li>
-      </ul>
+    <!-- Main Menu Cards -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+      <!-- Peminjaman Barang -->
+      <div class="card menu-card" onclick="loadPage('pages/barang/list.html')" style="cursor: pointer; text-align: center; padding: 30px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+        <div style="font-size: 48px; margin-bottom: 12px;">📦</div>
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Peminjaman Barang</h3>
+        <p style="margin: 8px 0 0 0; font-size: 12px; opacity: 0.9;">Pinjam peralatan</p>
+      </div>
+
+      <!-- Peminjaman Ruangan -->
+      <div class="card menu-card" onclick="loadPage('pages/ruangan/list.html')" style="cursor: pointer; text-align: center; padding: 30px 16px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+        <div style="font-size: 48px; margin-bottom: 12px;">🏛️</div>
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Peminjaman Ruangan</h3>
+        <p style="margin: 8px 0 0 0; font-size: 12px; opacity: 0.9;">Booking ruang</p>
+      </div>
+
+      <!-- Pengajuan Dispensasi -->
+      <div class="card menu-card" onclick="loadPage('pages/dispensasi/form.html')" style="cursor: pointer; text-align: center; padding: 30px 16px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+        <div style="font-size: 48px; margin-bottom: 12px;">📋</div>
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Pengajuan Dispensasi</h3>
+        <p style="margin: 8px 0 0 0; font-size: 12px; opacity: 0.9;">Ajukan permohonan</p>
+      </div>
+
+      <!-- Riwayat Peminjaman -->
+      <div class="card menu-card" onclick="loadPage('pages/requests/list.html')" style="cursor: pointer; text-align: center; padding: 30px 16px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none;">
+        <div style="font-size: 48px; margin-bottom: 12px;">📅</div>
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Riwayat</h3>
+        <p style="margin: 8px 0 0 0; font-size: 12px; opacity: 0.9;">Lihat semua</p>
+      </div>
+    </div>
+
+    <!-- Quick Info -->
+    <div class="card" style="background: #f8f9fa;">
+      <h3 style="margin-top: 0; font-size: 14px; color: #333;">ℹ️ Info Singkat</h3>
+      <div style="font-size: 13px; color: #666; line-height: 1.8;">
+        <p style="margin: 0 0 8px 0;">📦 <strong>Barang:</strong> Peralatan siap dipinjam setiap hari</p>
+        <p style="margin: 0 0 8px 0;">🏛️ <strong>Ruangan:</strong> Booking tersedia H-7 sebelumnya</p>
+        <p style="margin: 0;">📋 <strong>Dispensasi:</strong> Ajukan dengan dokumen pendukung</p>
+      </div>
     </div>
   </div>
 </div>
+
+<script>
+  function initHome() {
+    // Menu cards functionality
+    const menuCards = document.querySelectorAll('.menu-card');
+    menuCards.forEach(card => {
+      card.addEventListener('click', function() {
+        const onclick = this.getAttribute('onclick');
+        if (onclick) {
+          eval(onclick);
+        }
+      });
+    });
+  }
+
+  // Initialize when page loads
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHome);
+  } else {
+    initHome();
+  }
+</script>
+
+<style>
+  .menu-card {
+    transition: all 300ms ease;
+  }
+
+  .menu-card:active {
+    transform: scale(0.95);
+  }
+
+  .menu-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-4px);
+  }
+</style>

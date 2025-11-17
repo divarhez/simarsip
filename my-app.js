@@ -10,6 +10,9 @@ function loadPage(pagePath) {
     .then(html => {
       document.getElementById('app-container').innerHTML = html;
       
+      // Re-setup profile dropdown setelah page dimuat
+      setupProfileDropdown();
+      
       // Initialize app setelah page dimuat
       if (pagePath.includes('onboarding')) {
         initOnboarding();
@@ -29,6 +32,8 @@ function loadPage(pagePath) {
         initRuangan();
       } else if (pagePath.includes('dispensasi')) {
         initDispensasi();
+      } else if (pagePath.includes('calendar')) {
+        initCalendar();
       }
     })
     .catch(error => console.error('Error loading page:', error));
@@ -51,8 +56,8 @@ function switchTab(tabName) {
     loadPage('pages/home.html');
   } else if (tabName === 'requests') {
     loadPage('pages/requests/list.html');
-  } else if (tabName === 'profile') {
-    loadPage('pages/profile.html');
+  } else if (tabName === 'calendar') {
+    loadPage('pages/calendar.html');
   } else if (tabName === 'settings') {
     loadPage('pages/settings.html');
   }
@@ -68,7 +73,8 @@ function showApp() {
   
   // Load halaman yang sesuai berdasarkan status user
   if (isLoggedIn) {
-    // Jika sudah login, tampilkan bottom nav dan load home/onboarding
+    // Jika sudah login, tampilkan top nav + bottom nav
+    document.getElementById('top-navbar').style.display = 'flex';
     document.getElementById('bottom-nav').style.display = 'flex';
     
     if (hasSeenOnboarding) {
@@ -77,7 +83,7 @@ function showApp() {
       loadPage('pages/onboarding.html');
     }
   } else {
-    // Jika belum login, tampilkan halaman auth (tanpa bottom nav)
+    // Jika belum login, tampilkan halaman auth (tanpa navbar)
     loadPage('pages/auth.html');
   }
 }
@@ -232,23 +238,8 @@ function initOnboarding() {
 // HOME FUNCTIONS
 // ============================================
 function initHome() {
-  // Menu item click handler
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('.menu-item')) {
-      e.preventDefault();
-      var menu = e.target.closest('.menu-item').dataset.menu;
-      console.log('Menu clicked:', menu);
-      
-      // Navigate ke halaman sesuai menu
-      if (menu === 'barang') {
-        loadPage('pages/barang/list.html');
-      } else if (menu === 'ruangan') {
-        loadPage('pages/ruangan/list.html');
-      } else if (menu === 'dispensasi') {
-        loadPage('pages/dispensasi/form.html');
-      }
-    }
-  });
+  // Home page is now calendar-based, no special initialization needed
+  // All event listeners are handled in the page itself
 }
 
 // ============================================
@@ -291,6 +282,85 @@ function initRuangan() {
 // ============================================
 function initDispensasi() {
   // Dispensasi pages logic
+}
+
+// ============================================
+// PROFILE DROPDOWN SETUP
+// ============================================
+function setupProfileDropdown() {
+  const profileBtn = document.getElementById('profile-btn');
+  const dropdown = document.getElementById('profile-dropdown');
+  const dropdownName = document.getElementById('dropdown-name');
+  const logoutBtn = document.getElementById('logout-btn');
+  
+  if (!profileBtn || !dropdown) return;
+  
+  // Load user data
+  const userData = JSON.parse(localStorage.getItem('simarsip_user_data')) || {};
+  if (dropdownName && userData.name) {
+    dropdownName.textContent = userData.name;
+  }
+  
+  // Remove old event listeners (prevent duplicate)
+  const newProfileBtn = profileBtn.cloneNode(true);
+  profileBtn.parentNode.replaceChild(newProfileBtn, profileBtn);
+  
+  // Get fresh reference
+  const freshProfileBtn = document.getElementById('profile-btn');
+  const freshDropdown = document.getElementById('profile-dropdown');
+  
+  // Toggle dropdown on button click
+  if (freshProfileBtn) {
+    freshProfileBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      freshDropdown.style.display = freshDropdown.style.display === 'none' ? 'block' : 'none';
+    });
+  }
+  
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function(e) {
+    if (freshProfileBtn && freshDropdown && 
+        !freshProfileBtn.contains(e.target) && 
+        !freshDropdown.contains(e.target)) {
+      freshDropdown.style.display = 'none';
+    }
+  });
+  
+  // Handle dropdown items click
+  const dropdownItems = freshDropdown.querySelectorAll('.dropdown-item');
+  dropdownItems.forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+      const tab = this.getAttribute('data-tab');
+      if (tab) {
+        freshDropdown.style.display = 'none';
+        switchTab(tab);
+      }
+    });
+  });
+  
+  // Handle logout
+  if (logoutBtn) {
+    const newLogoutBtn = logoutBtn.cloneNode(true);
+    logoutBtn.parentNode.replaceChild(newLogoutBtn, logoutBtn);
+    
+    const freshLogoutBtn = freshDropdown.querySelector('#logout-btn');
+    if (freshLogoutBtn) {
+      freshLogoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Confirm logout
+        if (confirm('Yakin ingin logout?')) {
+          localStorage.removeItem('simarsip_user_login');
+          localStorage.removeItem('simarsip_user_data');
+          localStorage.removeItem('simarsip_onboarding_seen');
+          location.reload();
+        }
+      });
+    }
+  }
 }
 
 // ============================================

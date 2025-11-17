@@ -1,0 +1,307 @@
+<div class="page-wrapper" style="padding-bottom: 60px;">
+  <div class="navbar">
+    <h1 class="navbar-title">📅 Kalender Peminjaman</h1>
+  </div>
+
+  <div class="page-content" style="padding: 12px; display: flex; gap: 12px;">
+    <!-- Main Calendar Section -->
+    <div style="flex: 1; min-width: 0;">
+      <!-- Calendar Header -->
+      <div class="card" style="margin-top: 0; padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <button id="prev-month" class="btn btn-secondary btn-small" style="width: auto;">
+            ← Sebelumnya
+          </button>
+          <h2 id="calendar-month" style="margin: 0; font-size: 18px; font-weight: 700; color: #333;">
+            November 2025
+          </h2>
+          <button id="next-month" class="btn btn-secondary btn-small" style="width: auto;">
+            Berikutnya →
+          </button>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div id="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;">
+          <!-- Header hari -->
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">MIN</div>
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">SEN</div>
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">SEL</div>
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">RAB</div>
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">KAM</div>
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">JUM</div>
+          <div style="text-align: center; font-weight: 700; color: #999; font-size: 12px; padding: 8px;">SAB</div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="card">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #4CAF50; border-radius: 4px;"></div>
+            <span>Tersedia</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #FFC107; border-radius: 4px;"></div>
+            <span>Sedang Dipinjam</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #F44336; border-radius: 4px;"></div>
+            <span>Sudah Dikembalikan</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #E0E0E0; border-radius: 4px;"></div>
+            <span>Hari Lain</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peminjaman List for Selected Date -->
+      <div class="card">
+        <h3 class="card-title">📋 Peminjaman Hari Ini</h3>
+        <div id="today-borrowings" style="font-size: 13px;">
+          <div style="text-align: center; padding: 20px; color: #999;">
+            Pilih tanggal untuk melihat peminjaman
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .calendar-date {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 300ms ease;
+    font-size: 14px;
+    font-weight: 600;
+    background: white;
+    position: relative;
+    min-height: 60px;
+  }
+
+  .calendar-date:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .calendar-date.other-month {
+    color: #ccc;
+    background: #f9f9f9;
+    cursor: default;
+  }
+
+  .calendar-date.other-month:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .calendar-date.available {
+    background: #E8F5E9;
+    border-color: #4CAF50;
+  }
+
+  .calendar-date.borrowing {
+    background: #FFF3E0;
+    border-color: #FFC107;
+  }
+
+  .calendar-date.returned {
+    background: #FFEBEE;
+    border-color: #F44336;
+  }
+
+  .calendar-date.today {
+    border-color: #667eea;
+    border-width: 2px;
+  }
+
+  .borrowing-indicator {
+    font-size: 18px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 960px) {
+    .page-content {
+      flex-direction: column !important;
+    }
+    
+    .calendar-date {
+      min-height: 50px;
+    }
+  }
+</style>
+
+<script>
+let currentDate = new Date(); // Real-time current date
+
+// Mock borrowing data
+const borrowingData = {
+  '2025-11-18': [
+    { id: 1, item: 'Proyektor 2K', borrower: 'Ahmad', timeStart: '09:00', timeEnd: '12:00', status: 'active' }
+  ],
+  '2025-11-20': [
+    { id: 2, item: 'Microphone Set', borrower: 'Siti', timeStart: '14:00', timeEnd: '16:00', status: 'active' }
+  ],
+  '2025-11-22': [
+    { id: 3, item: 'Whiteboard 2m', borrower: 'Budi', timeStart: '10:00', timeEnd: '12:00', status: 'returned' }
+  ],
+  '2025-11-25': [
+    { id: 4, item: 'Sound System', borrower: 'Rina', timeStart: '08:00', timeEnd: '17:00', status: 'active' }
+  ]
+};
+
+// Get status of date
+function getDateStatus(dateStr) {
+  const borrowings = borrowingData[dateStr] || [];
+  if (borrowings.length === 0) return 'empty';
+  
+  const hasActive = borrowings.some(b => b.status === 'active');
+  const hasReturned = borrowings.some(b => b.status === 'returned');
+  
+  if (hasActive) return 'active';
+  if (hasReturned) return 'returned';
+  return 'empty';
+}
+
+// Render calendar
+function renderCalendar() {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  
+  // Update header
+  const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
+                      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  document.getElementById('calendar-month').textContent = `${monthNames[month]} ${year}`;
+  
+  // Get first day and last date
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+  const prevLastDate = new Date(year, month, 0).getDate();
+  
+  const grid = document.getElementById('calendar-grid');
+  const dates = grid.querySelectorAll('.calendar-date');
+  dates.forEach(el => el.remove());
+  
+  // Add empty cells for previous month
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const cell = document.createElement('div');
+    cell.className = 'calendar-date other-month';
+    cell.textContent = prevLastDate - i;
+    grid.appendChild(cell);
+  }
+  
+  // Add dates for current month
+  const today = new Date();
+  for (let date = 1; date <= lastDate; date++) {
+    const cell = document.createElement('div');
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+    const status = getDateStatus(dateStr);
+    
+    const isToday = date === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+    
+    cell.className = 'calendar-date';
+    if (status === 'active') cell.classList.add('borrowing');
+    else if (status === 'returned') cell.classList.add('returned');
+    else cell.classList.add('available');
+    if (isToday) cell.classList.add('today');
+    
+    const dateNum = document.createElement('div');
+    dateNum.textContent = date;
+    cell.appendChild(dateNum);
+    
+    if (status !== 'empty') {
+      const indicator = document.createElement('div');
+      indicator.className = 'borrowing-indicator';
+      if (status === 'active') indicator.textContent = '⚠️';
+      else if (status === 'returned') indicator.textContent = '✅';
+      cell.appendChild(indicator);
+    }
+    
+    cell.addEventListener('click', () => showDayDetails(dateStr, date));
+    grid.appendChild(cell);
+  }
+  
+  // Add empty cells for next month
+  const totalCells = grid.children.length - 7; // Subtract header row
+  const remainingCells = 42 - totalCells; // 6 rows * 7 days
+  for (let i = 1; i <= remainingCells; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'calendar-date other-month';
+    cell.textContent = i;
+    grid.appendChild(cell);
+  }
+}
+
+// Show day details
+function showDayDetails(dateStr, date) {
+  const borrowings = borrowingData[dateStr] || [];
+  const container = document.getElementById('today-borrowings');
+  
+  if (borrowings.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 20px; color: #999;">
+        Tidak ada peminjaman pada tanggal ini
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = borrowings.map(b => `
+    <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; margin-bottom: 8px; border-left: 4px; border-color: ${b.status === 'active' ? '#FFC107' : '#4CAF50'};">
+      <div style="font-weight: 600; color: #333; margin-bottom: 4px;">📦 ${b.item}</div>
+      <div style="font-size: 12px; color: #666; margin-bottom: 4px;">
+        👤 ${b.borrower} | 🕒 ${b.timeStart} - ${b.timeEnd}
+      </div>
+      <div>
+        <span class="badge ${b.status === 'active' ? 'badge-pending' : 'badge-approved'}" style="font-size: 11px;">
+          ${b.status === 'active' ? '⚠️ Sedang Dipinjam' : '✅ Sudah Dikembalikan'}
+        </span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Month navigation
+document.addEventListener('DOMContentLoaded', function() {
+  renderCalendar();
+  
+  document.getElementById('prev-month').addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+  });
+  
+  document.getElementById('next-month').addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+  });
+  
+  // Show today's borrowings on initial load
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  showDayDetails(todayStr, today.getDate());
+});
+
+function initCalendar() {
+  renderCalendar();
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  showDayDetails(todayStr, today.getDate());
+  
+  document.getElementById('prev-month').addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+  });
+  
+  document.getElementById('next-month').addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+  });
+}
+</script>

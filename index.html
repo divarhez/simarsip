@@ -37,6 +37,28 @@
     <!-- Main App Container -->
     <div id="app-container" style="display: none;"></div>
 
+    <!-- Top Navigation with Profile -->
+    <div class="top-navbar" id="top-navbar" style="display: none;">
+      <h1 class="navbar-title">SIMARSIP</h1>
+      <div class="profile-menu">
+        <button id="profile-btn" class="profile-btn">👤</button>
+        <div id="profile-dropdown" class="profile-dropdown" style="display: none;">
+          <div class="profile-dropdown-content">
+            <div id="dropdown-name" style="font-weight: 600; padding: 12px 16px; border-bottom: 1px solid #f0f0f0;">Pengguna</div>
+            <a href="#" data-tab="profile" class="dropdown-item" onclick="return false;">
+              <span>👤 Profil Saya</span>
+            </a>
+            <a href="#" data-tab="settings" class="dropdown-item" onclick="return false;">
+              <span>⚙️ Pengaturan</span>
+            </a>
+            <div style="border-top: 1px solid #f0f0f0; padding: 8px 0;">
+              <button id="logout-btn" style="width: 100%; padding: 12px 16px; background: none; border: none; text-align: left; color: #F44336; cursor: pointer; font-size: 14px;">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" id="bottom-nav" style="display: none;">
       <a href="#" class="nav-item active" data-tab="home">
@@ -47,9 +69,9 @@
         <span class="nav-icon">📋</span>
         <span class="nav-label">Requests</span>
       </a>
-      <a href="#" class="nav-item" data-tab="profile">
-        <span class="nav-icon">👤</span>
-        <span class="nav-label">Profile</span>
+      <a href="#" class="nav-item" data-tab="calendar">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Kalender</span>
       </a>
       <a href="#" class="nav-item" data-tab="settings">
         <span class="nav-icon">⚙️</span>
