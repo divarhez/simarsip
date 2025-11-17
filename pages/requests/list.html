@@ -1,0 +1,147 @@
+<div class="page-wrapper">
+  <div class="navbar">
+    <h1 class="navbar-title">Pengajuan Saya</h1>
+    <p class="navbar-subtitle">Riwayat semua pengajuan Anda</p>
+  </div>
+
+  <div class="page-content">
+    <!-- Filter Tabs -->
+    <div style="padding: 12px; background: white; border-bottom: 1px solid #f0f0f0; display: flex; gap: 8px; overflow-x: auto;">
+      <button class="filter-tab active" data-status="all" style="padding: 8px 16px; border: 1px solid #667eea; background: #667eea; color: white; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Semua</button>
+      <button class="filter-tab" data-status="Pending" style="padding: 8px 16px; border: 1px solid #e0e0e0; background: white; color: #333; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Pending</button>
+      <button class="filter-tab" data-status="Approved" style="padding: 8px 16px; border: 1px solid #e0e0e0; background: white; color: #333; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Approved</button>
+      <button class="filter-tab" data-status="Rejected" style="padding: 8px 16px; border: 1px solid #e0e0e0; background: white; color: #333; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Rejected</button>
+    </div>
+
+    <!-- Requests List -->
+    <div id="requests-list" style="padding-top: 8px;">
+      <!-- Will be populated by JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script>
+let currentStatusFilter = 'all';
+
+// Type icons
+const typeIcons = {
+  'Barang': '📦',
+  'Ruangan': '🏛️',
+  'Dispensasi': '📋'
+};
+
+// Status badge colors
+const statusColors = {
+  'Pending': 'badge-pending',
+  'Approved': 'badge-approved',
+  'Rejected': 'badge-rejected',
+  'Completed': 'badge-completed'
+};
+
+// Render requests list
+function renderRequestsList() {
+  const container = document.getElementById('requests-list');
+  let requests = JSON.parse(localStorage.getItem('simarsip_all_requests')) || [];
+
+  // Filter by status
+  if (currentStatusFilter !== 'all') {
+    requests = requests.filter(r => r.status === currentStatusFilter);
+  }
+
+  if (requests.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">📭</div>
+        <div class="empty-state-title">Tidak Ada Pengajuan</div>
+        <div class="empty-state-text">Anda belum membuat pengajuan</div>
+      </div>
+    `;
+    return;
+  }
+
+  // Sort by newest first
+  requests.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  container.innerHTML = requests.map(req => {
+    const date = new Date(req.createdAt);
+    const dateStr = date.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+    const timeStr = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    
+    let title = '';
+    if (req.type === 'Barang') {
+      title = req.barang;
+    } else if (req.type === 'Ruangan') {
+      title = req.ruangan;
+    } else if (req.type === 'Dispensasi') {
+      title = req.jenisDispensasi;
+    }
+
+    return `
+      <div class="card" onclick="viewRequestDetail('${req.id}')">
+        <div class="card-header">
+          <div style="font-size: 24px; margin-right: 12px;">${typeIcons[req.type] || '📋'}</div>
+          <div style="flex: 1;">
+            <h3 class="card-title">${title}</h3>
+            <span class="card-subtitle">${req.type}</span>
+          </div>
+          <span class="badge ${statusColors[req.status] || 'badge-pending'}">
+            ${req.status}
+          </span>
+        </div>
+        <div class="card-footer" style="border-top: 1px solid #f5f5f5; padding-top: 12px; margin-top: 12px;">
+          <div style="font-size: 12px; color: #999;">
+            <div>${dateStr}</div>
+            <div>${timeStr}</div>
+          </div>
+          <div style="font-size: 12px; color: #bbb; text-align: right;">
+            No. ${req.id.split('-')[0]}-<span style="color: #667eea;">${req.id.split('-')[1].slice(0, 6)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// View request detail
+function viewRequestDetail(id) {
+  localStorage.setItem('selected_request_id', id);
+  // For now, just show alert with details
+  const requests = JSON.parse(localStorage.getItem('simarsip_all_requests')) || [];
+  const request = requests.find(r => r.id === id);
+  
+  if (request) {
+    let detail = `${request.type.toUpperCase()}\n\n`;
+    if (request.type === 'Barang') {
+      detail += `Barang: ${request.barang}\nPeminjam: ${request.peminjam}\nTanggal: ${request.tanggalMulai} s/d ${request.tanggalKembali}\n`;
+    } else if (request.type === 'Ruangan') {
+      detail += `Ruangan: ${request.ruangan}\nAcara: ${request.acara}\nTanggal: ${request.tanggalPemakaian}\nJam: ${request.jamMulai} - ${request.jamSelesai}\n`;
+    } else if (request.type === 'Dispensasi') {
+      detail += `Jenis: ${request.jenisDispensasi}\nDari: ${request.dariTanggal}\nSampai: ${request.sampaiTanggal}\n`;
+    }
+    detail += `\nStatus: ${request.status}\nNo. Pengajuan: ${request.id}`;
+    
+    alert(detail);
+  }
+}
+
+// Filter event listeners
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        b.style.background = 'white';
+        b.style.color = '#333';
+        b.style.borderColor = '#e0e0e0';
+      });
+      this.style.background = '#667eea';
+      this.style.color = 'white';
+      this.style.borderColor = '#667eea';
+      
+      currentStatusFilter = this.dataset.status;
+      renderRequestsList();
+    });
+  });
+
+  renderRequestsList();
+});
+</script>

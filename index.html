@@ -9,49 +9,58 @@
     <!-- Color theme for statusbar (Android only) -->
     <meta name="theme-color" content="#2196f3">
     <!-- Your app title -->
-    <title>Simarsip</title>
+    <title>SIMARSIP - Sistem Manajemen Peminjaman</title>
     <!-- Path to Framework7 Library Bundle CSS -->
-    <link rel="stylesheet" href="node_modules/framework7/framework7-bundle.min.js">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@8/framework7-bundle.min.css">
+    <!-- Swiper CSS untuk onboarding slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
     <!-- Path to your custom app styles-->
-    <link rel="stylesheet" href="my-app.js">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- Components CSS -->
+    <link rel="stylesheet" href="css/components.css">
   </head>
   <body>
-    <!-- App root element -->
-    <div id="app">
-
-      <!-- Your main view, should have "view-main" class -->
-      <div class="view view-main">
-        <!-- Initial Page, "data-name" contains page name -->
-        <div data-name="home" class="page">
-
-          <!-- Top Navbar -->
-          <div class="navbar">
-            <div class="navbar-bg"></div>
-            <div class="navbar-inner">
-              <div class="title">Awesome App</div>
-            </div>
-          </div>
-
-          <!-- Bottom Toolbar -->
-          <div class="toolbar toolbar-bottom">
-            <div class="toolbar-inner">
-              <!-- Toolbar links -->
-              <a href="#" class="link">Link 1</a>
-              <a href="#" class="link">Link 2</a>
-            </div>
-          </div>
-
-          <!-- Scrollable page content -->
-          <div class="page-content">
-            <p>Page content goes here</p>
-            <!-- Link to another page -->
-            <a href="/about/">About app</a>
-          </div>
+    <!-- Splash Screen Overlay -->
+    <div id="splash-overlay" class="splash-screen">
+      <div class="splash-container">
+        <div class="splash-logo">
+          <div class="app-icon">📋</div>
+        </div>
+        <h1 class="splash-title">SIMARSIP</h1>
+        <p class="splash-subtitle">Sistem Manajemen Peminjaman</p>
+        <div class="splash-loader">
+          <div class="preloader"></div>
         </div>
       </div>
     </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" style="display: none;"></div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" style="display: none;">
+      <a href="#" class="nav-item active" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="requests">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">Requests</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </a>
+    </nav>
+    
     <!-- Path to Framework7 Library Bundle JS-->
-    <script type="text/javascript" src="node_modules/framework7/framework7-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framework7@8/framework7-bundle.min.js"></script>
+    <!-- Swiper JS untuk onboarding slider -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     <!-- Path to your app js-->
     <script type="text/javascript" src="my-app.js"></script>
   </body>

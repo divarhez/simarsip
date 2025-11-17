@@ -1,0 +1,223 @@
+<div class="page-wrapper">
+  <div class="navbar">
+    <h1 class="navbar-title">Pengaturan</h1>
+  </div>
+
+  <div class="page-content" style="padding: 16px;">
+    <!-- App Settings -->
+    <div class="card">
+      <h3 class="card-title">📱 Pengaturan Aplikasi</h3>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 14px; color: #333; font-weight: 600;">Notifikasi Push</div>
+            <div style="font-size: 12px; color: #999;">Terima notifikasi pengajuan</div>
+          </div>
+          <input type="checkbox" id="notif-push" checked>
+        </div>
+
+        <div style="border-top: 1px solid #f5f5f5; padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 14px; color: #333; font-weight: 600;">Email Notification</div>
+            <div style="font-size: 12px; color: #999;">Notifikasi melalui email</div>
+          </div>
+          <input type="checkbox" id="notif-email" checked>
+        </div>
+
+        <div style="border-top: 1px solid #f5f5f5; padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 14px; color: #333; font-weight: 600;">Mode Gelap</div>
+            <div style="font-size: 12px; color: #999;">Aktifkan dark mode</div>
+          </div>
+          <input type="checkbox" id="dark-mode">
+        </div>
+
+        <div style="border-top: 1px solid #f5f5f5; padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 14px; color: #333; font-weight: 600;">Lokalisasi</div>
+            <div style="font-size: 12px; color: #999;">Pengaturan bahasa dan regional</div>
+          </div>
+          <select id="locale-select" style="padding: 6px 8px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 13px;">
+            <option value="id-ID">Bahasa Indonesia</option>
+            <option value="en-US">English</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Preferences -->
+    <div class="card">
+      <h3 class="card-title">🔔 Preferensi Notifikasi</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="notif-approval" checked>
+          <span style="margin-left: 8px; font-size: 14px;">✅ Pengajuan Disetujui</span>
+        </label>
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="notif-rejection" checked>
+          <span style="margin-left: 8px; font-size: 14px;">❌ Pengajuan Ditolak</span>
+        </label>
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="notif-reminder" checked>
+          <span style="margin-left: 8px; font-size: 14px;">⏰ Pengingat Pengembalian</span>
+        </label>
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="notif-update" checked>
+          <span style="margin-left: 8px; font-size: 14px;">📢 Update Sistem</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Privacy Settings -->
+    <div class="card">
+      <h3 class="card-title">🔒 Privasi & Keamanan</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button class="btn btn-secondary" onclick="changePassword()" style="width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+          <span>Ubah Kata Sandi</span>
+          <span>→</span>
+        </button>
+        <button class="btn btn-secondary" onclick="clearCache()" style="width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+          <span>Hapus Cache</span>
+          <span>→</span>
+        </button>
+        <button class="btn btn-secondary" onclick="privacyPolicy()" style="width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+          <span>Kebijakan Privasi</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- About App -->
+    <div class="card">
+      <h3 class="card-title">ℹ️ Tentang Aplikasi</h3>
+      <div style="font-size: 14px; color: #666; line-height: 1.8;">
+        <div style="margin-bottom: 8px;">
+          <strong>Nama:</strong> SIMARSIP
+        </div>
+        <div style="margin-bottom: 8px;">
+          <strong>Versi:</strong> 1.0.0
+        </div>
+        <div style="margin-bottom: 8px;">
+          <strong>Build:</strong> 2025.11.001
+        </div>
+        <div>
+          <strong>Terakhir Diupdate:</strong> November 2025
+        </div>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <div class="card">
+      <h3 class="card-title">💬 Dukungan & Bantuan</h3>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button class="btn btn-secondary" onclick="contactSupport()" style="width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+          <span>Hubungi Dukungan</span>
+          <span>→</span>
+        </button>
+        <button class="btn btn-secondary" onclick="viewFAQ()" style="width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+          <span>FAQ</span>
+          <span>→</span>
+        </button>
+        <button class="btn btn-secondary" onclick="reportBug()" style="width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+          <span>Laporkan Bug</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div style="padding: 16px 0;">
+      <button class="btn btn-danger btn-block" onclick="logout()">
+        🚪 Logout
+      </button>
+    </div>
+
+    <!-- Debug Info (Development) -->
+    <div class="card" style="background: #f5f5f5;">
+      <h3 class="card-title" style="font-size: 12px;">🔧 Info Debug</h3>
+      <div style="font-size: 11px; color: #999; font-family: monospace; word-break: break-all;">
+        <div>Storage Usage: <span id="storage-info">--</span></div>
+        <div>Requests Count: <span id="requests-count">0</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function changePassword() {
+  alert('Fitur ubah kata sandi akan segera tersedia');
+}
+
+function clearCache() {
+  if (confirm('Apakah Anda yakin ingin menghapus cache? Ini akan menghapus data lokal yang disimpan.')) {
+    localStorage.clear();
+    sessionStorage.clear();
+    alert('✅ Cache berhasil dihapus!');
+    window.location.reload();
+  }
+}
+
+function privacyPolicy() {
+  alert('📋 KEBIJAKAN PRIVASI SIMARSIP\n\nKami berkomitmen melindungi data pribadi Anda. Data Anda hanya digunakan untuk keperluan aplikasi dan tidak dibagikan ke pihak ketiga.');
+}
+
+function contactSupport() {
+  alert('📧 Hubungi Dukungan\n\nEmail: support@simarsip.app\nWhatsApp: +62-XXX-XXXX-XXXX\nJam Kerja: 09:00 - 17:00 WIB (Senin-Jumat)');
+}
+
+function viewFAQ() {
+  alert('❓ FAQ - Pertanyaan Umum\n\nQ: Berapa lama proses approval pengajuan?\nA: Biasanya 1-2 hari kerja\n\nQ: Bagaimana jika pengajuan ditolak?\nA: Anda dapat mengajukan ulang setelah memperbaiki alasannya');
+}
+
+function reportBug() {
+  alert('🐛 Laporkan Bug\n\nTemukan bug? Silakan hubungi support dengan screenshot dan deskripsi masalahnya.');
+}
+
+function logout() {
+  if (confirm('Apa Anda yakin ingin logout?')) {
+    localStorage.removeItem('simarsip_user_login');
+    localStorage.removeItem('simarsip_onboarding_seen');
+    localStorage.removeItem('simarsip_user_data');
+    window.location.reload();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Load settings
+  const notifPush = localStorage.getItem('setting_notif_push') !== 'false';
+  const notifEmail = localStorage.getItem('setting_notif_email') !== 'false';
+  const darkMode = localStorage.getItem('setting_dark_mode') === 'true';
+  const locale = localStorage.getItem('setting_locale') || 'id-ID';
+
+  document.getElementById('notif-push').checked = notifPush;
+  document.getElementById('notif-email').checked = notifEmail;
+  document.getElementById('dark-mode').checked = darkMode;
+  document.getElementById('locale-select').value = locale;
+
+  // Save settings on change
+  document.getElementById('notif-push').addEventListener('change', function() {
+    localStorage.setItem('setting_notif_push', this.checked);
+  });
+  document.getElementById('notif-email').addEventListener('change', function() {
+    localStorage.setItem('setting_notif_email', this.checked);
+  });
+  document.getElementById('dark-mode').addEventListener('change', function() {
+    localStorage.setItem('setting_dark_mode', this.checked);
+  });
+  document.getElementById('locale-select').addEventListener('change', function() {
+    localStorage.setItem('setting_locale', this.value);
+  });
+
+  // Debug info
+  const allRequests = JSON.parse(localStorage.getItem('simarsip_all_requests')) || [];
+  document.getElementById('requests-count').textContent = allRequests.length;
+  
+  let storageSize = 0;
+  for (let key in localStorage) {
+    if (localStorage.hasOwnProperty(key)) {
+      storageSize += localStorage[key].length + key.length;
+    }
+  }
+  document.getElementById('storage-info').textContent = (storageSize / 1024).toFixed(2) + ' KB';
+});
+</script>

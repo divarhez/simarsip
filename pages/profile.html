@@ -1,0 +1,195 @@
+<div class="page-wrapper">
+  <div class="navbar">
+    <h1 class="navbar-title">Profil Saya</h1>
+  </div>
+
+  <div class="page-content" style="padding: 16px;">
+    <!-- Profile Header -->
+    <div class="card" style="text-align: center; margin-top: 0;">
+      <div style="font-size: 64px; margin-bottom: 12px;">👤</div>
+      <h2 class="card-title" id="profile-name" style="text-align: center; margin: 0 0 4px 0;">Nama Pengguna</h2>
+      <p style="color: #999; margin: 0; font-size: 14px;">Mahasiswa</p>
+    </div>
+
+    <!-- Profile Info -->
+    <div class="card">
+      <h3 class="card-title">📋 Data Pribadi</h3>
+      <div style="font-size: 14px; color: #666; line-height: 2;">
+        <div>
+          <strong>Nama:</strong>
+          <div id="info-name" style="color: #999; margin-bottom: 12px;">-</div>
+        </div>
+        <div>
+          <strong>Email:</strong>
+          <div id="info-email" style="color: #999; margin-bottom: 12px;">-</div>
+        </div>
+        <div>
+          <strong>NPM:</strong>
+          <div id="info-npm" style="color: #999; margin-bottom: 12px;">-</div>
+        </div>
+        <div>
+          <strong>Status:</strong>
+          <div id="info-status" style="color: #999; margin-bottom: 12px;">Aktif ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 28px; font-weight: 700; color: #667eea;">
+          <span id="stat-barang">0</span>
+        </div>
+        <div style="font-size: 13px; color: #999; margin-top: 4px;">Peminjaman Barang</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 28px; font-weight: 700; color: #667eea;">
+          <span id="stat-ruangan">0</span>
+        </div>
+        <div style="font-size: 13px; color: #999; margin-top: 4px;">Pemesanan Ruangan</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 28px; font-weight: 700; color: #667eea;">
+          <span id="stat-dispensasi">0</span>
+        </div>
+        <div style="font-size: 13px; color: #999; margin-top: 4px;">Pengajuan Dispensasi</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 28px; font-weight: 700; color: #667eea;">
+          <span id="stat-pending">0</span>
+        </div>
+        <div style="font-size: 13px; color: #999; margin-top: 4px;">Menunggu Approval</div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+      <h3 class="card-title">📊 Riwayat Terbaru</h3>
+      <div id="recent-activity" style="font-size: 13px; color: #666;">
+        <div style="text-align: center; padding: 20px; color: #999;">
+          Tidak ada aktivitas
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile -->
+    <div class="card">
+      <h3 class="card-title">✏️ Ubah Data</h3>
+      <form id="form-edit-profile" onsubmit="submitEditProfile(event)">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="edit-name" placeholder="Masukkan nama lengkap">
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="edit-email" placeholder="Masukkan email">
+        </div>
+
+        <div class="form-group">
+          <label>Nomor Telepon</label>
+          <input type="tel" id="edit-phone" placeholder="Masukkan nomor telepon">
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary btn-small" style="flex: 1;">
+            💾 Simpan
+          </button>
+          <button type="button" class="btn btn-secondary btn-small" style="flex: 1;" onclick="location.reload()">
+            ↺ Batal
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Account Actions -->
+    <div style="padding: 16px 0;">
+      <button class="btn btn-secondary btn-block" onclick="logout()">
+        🚪 Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function loadProfileData() {
+  const userData = JSON.parse(localStorage.getItem('simarsip_user_data')) || {};
+  
+  // Display profile data
+  document.getElementById('profile-name').textContent = userData.name || 'Pengguna';
+  document.getElementById('info-name').textContent = userData.name || '-';
+  document.getElementById('info-email').textContent = userData.email || '-';
+  document.getElementById('info-npm').textContent = userData.npm || '-';
+
+  // Pre-fill edit form
+  document.getElementById('edit-name').value = userData.name || '';
+  document.getElementById('edit-email').value = userData.email || '';
+  document.getElementById('edit-phone').value = userData.phone || '';
+
+  // Calculate statistics
+  const allRequests = JSON.parse(localStorage.getItem('simarsip_all_requests')) || [];
+  const barangCount = allRequests.filter(r => r.type === 'Barang').length;
+  const ruanganCount = allRequests.filter(r => r.type === 'Ruangan').length;
+  const dispensasiCount = allRequests.filter(r => r.type === 'Dispensasi').length;
+  const pendingCount = allRequests.filter(r => r.status === 'Pending').length;
+
+  document.getElementById('stat-barang').textContent = barangCount;
+  document.getElementById('stat-ruangan').textContent = ruanganCount;
+  document.getElementById('stat-dispensasi').textContent = dispensasiCount;
+  document.getElementById('stat-pending').textContent = pendingCount;
+
+  // Recent activity
+  if (allRequests.length > 0) {
+    const recent = allRequests.slice(-3).reverse();
+    document.getElementById('recent-activity').innerHTML = recent.map((req, idx) => {
+      const date = new Date(req.createdAt).toLocaleDateString('id-ID', { month: 'short', day: 'numeric' });
+      let title = '';
+      if (req.type === 'Barang') title = `Peminjaman ${req.barang}`;
+      else if (req.type === 'Ruangan') title = `Pemesanan ${req.ruangan}`;
+      else if (req.type === 'Dispensasi') title = `Pengajuan ${req.jenisDispensasi}`;
+      
+      return `
+        <div style="padding: 8px 0; border-bottom: 1px solid #f5f5f5;">
+          <div>• ${title}</div>
+          <div style="color: #bbb; font-size: 12px;">${date} - ${req.status}</div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function submitEditProfile(event) {
+  event.preventDefault();
+  
+  const name = document.getElementById('edit-name').value;
+  const email = document.getElementById('edit-email').value;
+  const phone = document.getElementById('edit-phone').value;
+
+  if (!name || !email) {
+    alert('Nama dan email harus diisi!');
+    return;
+  }
+
+  const userData = JSON.parse(localStorage.getItem('simarsip_user_data')) || {};
+  userData.name = name;
+  userData.email = email;
+  userData.phone = phone;
+
+  localStorage.setItem('simarsip_user_data', JSON.stringify(userData));
+  alert('✅ Profil berhasil diperbarui!');
+  loadProfileData();
+}
+
+function logout() {
+  if (confirm('Apa Anda yakin ingin logout?')) {
+    localStorage.removeItem('simarsip_user_login');
+    localStorage.removeItem('simarsip_onboarding_seen');
+    localStorage.removeItem('simarsip_user_data');
+    
+    // Reload dan tampilkan auth page
+    window.location.reload();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadProfileData);
+</script>

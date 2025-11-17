@@ -1,0 +1,148 @@
+<div class="page-wrapper">
+  <div class="navbar">
+    <h1 class="navbar-title">Peminjaman Barang</h1>
+    <p class="navbar-subtitle">Daftar barang yang tersedia</p>
+  </div>
+
+  <div class="page-content">
+    <!-- Search Bar -->
+    <div style="padding: 12px; background: white; border-bottom: 1px solid #f0f0f0;">
+      <input type="text" id="search-barang" placeholder="🔍 Cari barang..." style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+    </div>
+
+    <!-- Items List -->
+    <div id="barang-list" style="padding-top: 8px;">
+      <!-- Will be populated by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="btn btn-primary" onclick="loadPage('pages/barang/form.html')" style="position: fixed; bottom: 80px; right: 16px; border-radius: 50%; width: 56px; height: 56px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);">
+    ➕
+  </button>
+</div>
+
+<script>
+// Mock data untuk barang
+const barangData = [
+  {
+    id: 1,
+    name: 'Proyektor 2K',
+    category: 'Elektronik',
+    status: 'Tersedia',
+    location: 'Ruang A1',
+    image: '📽️'
+  },
+  {
+    id: 2,
+    name: 'Microphone Set',
+    category: 'Elektronik',
+    status: 'Tersedia',
+    location: 'Ruang A2',
+    image: '🎤'
+  },
+  {
+    id: 3,
+    name: 'Whiteboard 2m x 1m',
+    category: 'Peralatan',
+    status: 'Dipinjam',
+    location: 'Ruang B1',
+    image: '📋'
+  },
+  {
+    id: 4,
+    name: 'Sound System',
+    category: 'Elektronik',
+    status: 'Tersedia',
+    location: 'Ruang A3',
+    image: '🔊'
+  },
+  {
+    id: 5,
+    name: 'Meja Lipat (5 pcs)',
+    category: 'Furniture',
+    status: 'Tersedia',
+    location: 'Gudang',
+    image: '📦'
+  },
+  {
+    id: 6,
+    name: 'Laptop Lenovo',
+    category: 'Elektronik',
+    status: 'Tersedia',
+    location: 'Ruang A1',
+    image: '💻'
+  }
+];
+
+// Render barang list
+function renderBarangList(items = barangData) {
+  const container = document.getElementById('barang-list');
+  
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">📦</div>
+        <div class="empty-state-title">Barang Tidak Ditemukan</div>
+        <div class="empty-state-text">Coba cari dengan kata kunci lain</div>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="card" onclick="goToBarangDetail(${item.id})">
+      <div class="card-header">
+        <div style="font-size: 24px; margin-right: 12px;">${item.image}</div>
+        <div style="flex: 1;">
+          <h3 class="card-title">${item.name}</h3>
+          <span class="card-subtitle">${item.category}</span>
+        </div>
+        <span class="badge ${item.status === 'Tersedia' ? 'badge-approved' : 'badge-pending'}" style="min-width: 70px;">
+          ${item.status}
+        </span>
+      </div>
+      <div class="card-body">
+        <div style="font-size: 13px; color: #999; margin-bottom: 8px;">
+          📍 ${item.location}
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); goToBarangForm(${item.id})">
+          Pinjam
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Navigate to detail
+function goToBarangDetail(id) {
+  localStorage.setItem('selected_barang_id', id);
+  loadPage('pages/barang/detail.html');
+}
+
+// Navigate to form
+function goToBarangForm(id) {
+  localStorage.setItem('selected_barang_id', id);
+  loadPage('pages/barang/form.html');
+}
+
+// Search functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('search-barang');
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      const filtered = barangData.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query)
+      );
+      renderBarangList(filtered);
+    });
+  }
+
+  // Initial render
+  renderBarangList();
+});
+</script>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Simarsip App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@7/css/framework7.bundle.min.css" />
+    <style>
+      /* --- Splash Screen Style --- */
+      .splash {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #174478;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 10000;
+        transition: opacity 0.5s;
+      }
+      .splash img {
+        max-width: 84px;
+        margin-bottom: 20px;
+        animation: bounce 1.5s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+      }
+      .splash .title {
+        color: #fff;
+        font-size: 2em;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+      .hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* --- Onboarding Style --- */
+      .intro-slider .slide-img {
+        max-width: 130px;
+        margin: 28px auto;
+      }
+      .intro-slider .slide-title {
+        font-weight: bold;
+        font-size: 1.4em;
+        margin-bottom: 10px;
+      }
+      .intro-slider p {
+        color: #789;
+      }
+      .intro-slider .button {
+        width: 80%;
+        margin: 24px auto 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash Screen -->
+    <div id="splash" class="splash">
+      <img src="logo.png" alt="Simarsip Logo" />
+      <div class="title">Simarsip</div>
+    </div>
+    <!-- App Root -->
+    <div id="app">
+      <!-- Onboarding Page -->
+      <div class="page" data-name="onboard">
+        <div class="page-content">
+          <div class="swiper-container intro-slider">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide text-align-center">
+                <img src="arsip1.svg" alt="Arsip Modern" class="slide-img" />
+                <div class="slide-title">Selamat Datang di Simarsip</div>
+                <p>Manajemen dokumen digital yang aman dan praktis, khusus untuk kebutuhan instansi Anda.</p>
+              </div>
+              <div class="swiper-slide text-align-center">
+                <img src="arsip2.svg" alt="Cepat" class="slide-img" />
+                <div class="slide-title">Akses Mudah & Cepat</div>
+                <p>Cari, unggah, dan kelola arsip secara real-time, langsung dari genggaman Anda.</p>
+              </div>
+              <div class="swiper-slide text-align-center">
+                <img src="arsip3.svg" alt="Multi Perangkat" class="slide-img" />
+                <div class="slide-title">Aman & Terintegrasi</div>
+                <p>Keamanan, tracking aktivitas, dan hak akses diatur secara modern.</p>
+                <a href="/login/" class="button button-fill color-primary">Mulai</a>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/framework7@7/js/framework7.bundle.min.js"></script>
+    <script>
+      // Hilangkan splash screen setelah 1.7 detik
+      setTimeout(() => {
+        document.getElementById('splash').classList.add('hidden')
+      }, 1700);
+
+      // Inisiasi Framework7 dan Swiper onboarding
+      const app = new Framework7({
+        el: '#app',
+        theme: 'auto',
+        routes: [
+          {
+            path: '/login/',
+            url: 'login.html'
+          }
+        ],
+        on: {
+          init() {
+            new Swiper('.intro-slider', {
+              pagination: {
+                el: '.swiper-pagination'
+              },
+              loop: false
+            });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

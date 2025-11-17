@@ -1,0 +1,209 @@
+<div class="page-wrapper">
+  <div class="navbar" style="display: flex; justify-content: space-between; align-items: center;">
+    <button onclick="history.back()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">←</button>
+    <h1 class="navbar-title" style="margin: 0;">Pengajuan Dispensasi</h1>
+    <div style="width: 24px;"></div>
+  </div>
+
+  <div class="page-content" style="padding: 16px;">
+    <form id="form-pengajuan-dispensasi" onsubmit="submitDispensasiForm(event)">
+      <div class="card">
+        <h3 class="card-title">👤 Data Pengaju</h3>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="nama-pengaju" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email-pengaju" placeholder="Masukkan email" required>
+        </div>
+
+        <div class="form-group">
+          <label>NPM</label>
+          <input type="text" id="npm-pengaju" placeholder="Masukkan NPM" required>
+        </div>
+
+        <div class="form-group">
+          <label>Nomor Telepon</label>
+          <input type="tel" id="telp-pengaju" placeholder="Masukkan nomor telepon" required>
+        </div>
+
+        <div class="form-group">
+          <label>Program Studi / Divisi</label>
+          <select id="divisi-pengaju" required>
+            <option value="">-- Pilih Program Studi --</option>
+            <option value="Teknik Informatika">Teknik Informatika</option>
+            <option value="Teknik Elektro">Teknik Elektro</option>
+            <option value="Teknik Mesin">Teknik Mesin</option>
+            <option value="Arsitektur">Arsitektur</option>
+            <option value="Manajemen">Manajemen</option>
+            <option value="Himpunan Mahasiswa">Himpunan Mahasiswa</option>
+            <option value="UKM">UKM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📝 Jenis Dispensasi</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="radio" name="jenis-dispensasi" value="Sakit" required>
+            <span style="margin-left: 8px; font-size: 14px;">🏥 Sakit</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="radio" name="jenis-dispensasi" value="Keperluan Keluarga">
+            <span style="margin-left: 8px; font-size: 14px;">👨‍👩‍👧‍👦 Keperluan Keluarga</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="radio" name="jenis-dispensasi" value="Acara Kampus">
+            <span style="margin-left: 8px; font-size: 14px;">🎓 Acara Kampus</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="radio" name="jenis-dispensasi" value="Kompetisi">
+            <span style="margin-left: 8px; font-size: 14px;">🏆 Kompetisi</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="radio" name="jenis-dispensasi" value="Kerja Lapangan">
+            <span style="margin-left: 8px; font-size: 14px;">⛏️ Kerja Lapangan</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="radio" name="jenis-dispensasi" value="Lainnya">
+            <span style="margin-left: 8px; font-size: 14px;">📋 Lainnya</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📅 Tanggal Dispensasi</h3>
+        <div class="form-group">
+          <label>Dari Tanggal</label>
+          <input type="date" id="dari-tanggal" required>
+        </div>
+
+        <div class="form-group">
+          <label>Sampai Tanggal</label>
+          <input type="date" id="sampai-tanggal" required>
+        </div>
+
+        <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; font-size: 13px; color: #0066cc;">
+          ℹ️ Durasi: <span id="durasi-dispensasi">--</span> hari
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📄 Keterangan</h3>
+        <div class="form-group">
+          <label>Alasan / Keterangan Lengkap</label>
+          <textarea id="keterangan" placeholder="Jelaskan secara detail alasan pengajuan dispensasi" required></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📎 Dokumen Pendukung</h3>
+        <div class="form-group">
+          <label>Upload Surat Keterangan / Bukti</label>
+          <input type="file" id="file-bukti" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required>
+          <div class="form-helper">
+            ℹ️ Format: PDF, JPG, PNG, DOC (Max. 5MB)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">⚠️ Persetujuan</h3>
+        <div style="font-size: 13px; color: #666; line-height: 1.8; margin-bottom: 12px;">
+          <p>✓ Saya telah mengisi data dengan benar dan bertanggung jawab</p>
+          <p>✓ Dokumen yang saya lampirkan adalah asli atau fotokopi yang sah</p>
+          <p>✓ Saya siap menghadapi konsekuensi jika ada data yang tidak benar</p>
+        </div>
+        <div class="form-group">
+          <input type="checkbox" id="agree-dispensasi" required>
+          <label for="agree-dispensasi" style="display: inline; margin-left: 8px; font-size: 14px;">Saya setuju dengan pernyataan di atas</label>
+        </div>
+      </div>
+
+      <div style="padding: 16px 0;">
+        <button type="submit" class="btn btn-primary btn-block">
+          ✅ Kirim Pengajuan
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" onclick="loadPage('pages/home.html')">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Calculate duration
+document.addEventListener('DOMContentLoaded', function() {
+  const dariTanggal = document.getElementById('dari-tanggal');
+  const sampaiTanggal = document.getElementById('sampai-tanggal');
+  
+  function updateDuration() {
+    if (dariTanggal.value && sampaiTanggal.value) {
+      const start = new Date(dariTanggal.value);
+      const end = new Date(sampaiTanggal.value);
+      const duration = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+      
+      if (duration > 0) {
+        document.getElementById('durasi-dispensasi').textContent = duration;
+      } else {
+        document.getElementById('durasi-dispensasi').textContent = '0';
+      }
+    }
+  }
+
+  dariTanggal.addEventListener('change', updateDuration);
+  sampaiTanggal.addEventListener('change', updateDuration);
+
+  // Auto-fill user data
+  const userData = JSON.parse(localStorage.getItem('simarsip_user_data')) || {};
+  if (userData.name) document.getElementById('nama-pengaju').value = userData.name;
+  if (userData.email) document.getElementById('email-pengaju').value = userData.email;
+  if (userData.npm) document.getElementById('npm-pengaju').value = userData.npm;
+
+  // File preview
+  document.getElementById('file-bukti').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File terlalu besar (max 5MB)');
+        this.value = '';
+        return;
+      }
+      console.log('File selected:', file.name);
+    }
+  });
+});
+
+function submitDispensasiForm(event) {
+  event.preventDefault();
+
+  const formData = {
+    id: 'DISPENSASI-' + Date.now(),
+    type: 'Dispensasi',
+    namaPengaju: document.getElementById('nama-pengaju').value,
+    email: document.getElementById('email-pengaju').value,
+    npm: document.getElementById('npm-pengaju').value,
+    telp: document.getElementById('telp-pengaju').value,
+    divisi: document.getElementById('divisi-pengaju').value,
+    jenisDispensasi: document.querySelector('input[name="jenis-dispensasi"]:checked').value,
+    dariTanggal: document.getElementById('dari-tanggal').value,
+    sampaiTanggal: document.getElementById('sampai-tanggal').value,
+    keterangan: document.getElementById('keterangan').value,
+    file: document.getElementById('file-bukti').files[0].name,
+    status: 'Pending',
+    createdAt: new Date().toISOString()
+  };
+
+  // Simpan ke localStorage
+  let allRequests = JSON.parse(localStorage.getItem('simarsip_all_requests')) || [];
+  allRequests.push(formData);
+  localStorage.setItem('simarsip_all_requests', JSON.stringify(allRequests));
+
+  alert('✅ Pengajuan dispensasi berhasil dikirim!\nNo. Pengajuan: ' + formData.id);
+  loadPage('pages/requests/list.html');
+}
+</script>

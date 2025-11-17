@@ -1,0 +1,183 @@
+<div class="page-wrapper">
+  <div class="navbar">
+    <h1 class="navbar-title">Peminjaman Ruangan</h1>
+    <p class="navbar-subtitle">Daftar ruangan yang tersedia</p>
+  </div>
+
+  <div class="page-content">
+    <!-- Filter Tabs -->
+    <div style="padding: 12px; background: white; border-bottom: 1px solid #f0f0f0; display: flex; gap: 8px; overflow-x: auto;">
+      <button class="tab-btn active" data-filter="all" style="padding: 8px 16px; border: 1px solid #667eea; background: #667eea; color: white; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Semua</button>
+      <button class="tab-btn" data-filter="available" style="padding: 8px 16px; border: 1px solid #e0e0e0; background: white; color: #333; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Tersedia</button>
+      <button class="tab-btn" data-filter="booked" style="padding: 8px 16px; border: 1px solid #e0e0e0; background: white; color: #333; border-radius: 20px; cursor: pointer; font-size: 13px; white-space: nowrap;">Terbooking</button>
+    </div>
+
+    <!-- Items List -->
+    <div id="ruangan-list" style="padding-top: 8px;">
+      <!-- Will be populated by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="btn btn-primary" onclick="loadPage('pages/ruangan/form.html')" style="position: fixed; bottom: 80px; right: 16px; border-radius: 50%; width: 56px; height: 56px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);">
+    ➕
+  </button>
+</div>
+
+<script>
+// Mock data untuk ruangan
+const ruanganData = [
+  {
+    id: 1,
+    name: 'Ruang Seminar A',
+    category: 'Ruang Besar',
+    status: 'Tersedia',
+    capacity: 50,
+    facilities: 'AC, Proyektor, Sound System',
+    image: '🏛️',
+    floor: 2,
+    availability: 'Selalu'
+  },
+  {
+    id: 2,
+    name: 'Ruang Meeting B',
+    category: 'Ruang Kecil',
+    status: 'Tersedia',
+    capacity: 20,
+    facilities: 'AC, Meja, Kursi',
+    image: '📊',
+    floor: 1,
+    availability: 'Selalu'
+  },
+  {
+    id: 3,
+    name: 'Ruang Studio',
+    category: 'Ruang Khusus',
+    status: 'Terbooking',
+    capacity: 15,
+    facilities: 'Lighting, Backdrop, Kamera Stand',
+    image: '🎬',
+    floor: 3,
+    availability: 'Jam 10:00-14:00'
+  },
+  {
+    id: 4,
+    name: 'Ruang Diskusi C',
+    category: 'Ruang Sedang',
+    status: 'Tersedia',
+    capacity: 30,
+    facilities: 'AC, Whiteboard, Proyektor',
+    image: '💬',
+    floor: 1,
+    availability: 'Selalu'
+  },
+  {
+    id: 5,
+    name: 'Ruang Rapat Pimpinan',
+    category: 'Ruang Executive',
+    status: 'Tersedia',
+    capacity: 10,
+    facilities: 'AC, Conference System, TV Monitor',
+    image: '🏢',
+    floor: 4,
+    availability: 'Jam 09:00-17:00'
+  },
+  {
+    id: 6,
+    name: 'Outdoor Amphitheater',
+    category: 'Ruang Outdoor',
+    status: 'Tersedia',
+    capacity: 100,
+    facilities: 'Sound System, Lighting',
+    image: '🎭',
+    floor: 'Ground',
+    availability: 'Selalu'
+  }
+];
+
+let currentFilter = 'all';
+
+// Render ruangan list
+function renderRuanganList() {
+  const container = document.getElementById('ruangan-list');
+  
+  let items = ruanganData;
+  if (currentFilter === 'available') {
+    items = ruanganData.filter(r => r.status === 'Tersedia');
+  } else if (currentFilter === 'booked') {
+    items = ruanganData.filter(r => r.status === 'Terbooking');
+  }
+
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">🏛️</div>
+        <div class="empty-state-title">Ruangan Tidak Ditemukan</div>
+        <div class="empty-state-text">Coba filter lainnya</div>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="card" onclick="goToRuanganDetail(${item.id})">
+      <div class="card-header">
+        <div style="font-size: 24px; margin-right: 12px;">${item.image}</div>
+        <div style="flex: 1;">
+          <h3 class="card-title">${item.name}</h3>
+          <span class="card-subtitle">${item.category}</span>
+        </div>
+        <span class="badge ${item.status === 'Tersedia' ? 'badge-approved' : 'badge-pending'}" style="min-width: 80px;">
+          ${item.status}
+        </span>
+      </div>
+      <div class="card-body">
+        <div style="font-size: 13px; color: #666; margin-bottom: 8px;">
+          👥 Kapasitas: ${item.capacity} orang | 🏗️ Lt. ${item.floor}
+        </div>
+        <div style="font-size: 13px; color: #999;">
+          🔧 ${item.facilities}
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); goToRuanganForm(${item.id})">
+          Pesan
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Navigate to detail
+function goToRuanganDetail(id) {
+  localStorage.setItem('selected_ruangan_id', id);
+  loadPage('pages/ruangan/detail.html');
+}
+
+// Navigate to form
+function goToRuanganForm(id) {
+  localStorage.setItem('selected_ruangan_id', id);
+  loadPage('pages/ruangan/form.html');
+}
+
+// Filter functionality
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.style.background = 'white';
+        b.style.color = '#333';
+        b.style.borderColor = '#e0e0e0';
+      });
+      this.style.background = '#667eea';
+      this.style.color = 'white';
+      this.style.borderColor = '#667eea';
+      
+      currentFilter = this.dataset.filter;
+      renderRuanganList();
+    });
+  });
+
+  renderRuanganList();
+});
+</script>

@@ -1,0 +1,128 @@
+<div class="page-wrapper">
+  <div class="navbar" style="display: flex; justify-content: space-between; align-items: center;">
+    <button onclick="history.back()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">←</button>
+    <h1 class="navbar-title" style="margin: 0;">Detail Ruangan</h1>
+    <div style="width: 24px;"></div>
+  </div>
+
+  <div class="page-content" style="padding: 16px;">
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<script>
+const ruanganDetailData = {
+  1: {
+    id: 1,
+    name: 'Ruang Seminar A',
+    category: 'Ruang Besar',
+    status: 'Tersedia',
+    capacity: 50,
+    facilities: ['AC', 'Proyektor', 'Sound System', 'Meja Panjang', 'Kursi 50 pcs'],
+    image: '🏛️',
+    floor: 2,
+    photo: '🏛️',
+    description: 'Ruang seminar yang luas, cocok untuk acara besar, workshop, atau presentasi dengan peserta banyak',
+    bookingHistory: [
+      { date: '2025-11-10', user: 'Ahmad', time: '09:00-12:00', status: 'Done' },
+      { date: '2025-11-12', user: 'Siti', time: '13:00-15:00', status: 'Done' }
+    ],
+    rules: [
+      'Maksimal pemakaian 8 jam per hari',
+      'Harus dikembalikan bersih dan rapi',
+      'Tidak boleh merusak atau menambah barang'
+    ]
+  },
+  2: {
+    id: 2,
+    name: 'Ruang Meeting B',
+    category: 'Ruang Kecil',
+    status: 'Tersedia',
+    capacity: 20,
+    facilities: ['AC', 'Meja Bundar', 'Kursi 20 pcs', 'Whiteboard'],
+    image: '📊',
+    floor: 1,
+    description: 'Ruang meeting yang nyaman untuk diskusi tim atau koordinasi internal',
+    bookingHistory: [
+      { date: '2025-11-14', user: 'Budi', time: '10:00-11:00', status: 'Done' }
+    ],
+    rules: [
+      'Maksimal pemakaian 4 jam per hari',
+      'Harus dikembalikan bersih',
+      'Tidak boleh membuat suara gaduh'
+    ]
+  }
+};
+
+function renderDetail() {
+  const ruanganId = localStorage.getItem('selected_ruangan_id') || '1';
+  const item = ruanganDetailData[ruanganId];
+
+  if (!item) {
+    document.getElementById('detail-content').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">❌</div>
+        <div class="empty-state-title">Ruangan Tidak Ditemukan</div>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="card" style="margin-top: 0;">
+      <div style="text-align: center; font-size: 64px; margin: 20px 0;">
+        ${item.image}
+      </div>
+      <h2 class="card-title" style="text-align: center; margin: 16px 0;">${item.name}</h2>
+      <p style="text-align: center; color: #999; margin: 0;">
+        <span class="badge badge-approved">
+          ${item.status}
+        </span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📝 Deskripsi</h3>
+      <p class="card-body">${item.description}</p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📋 Fasilitas</h3>
+      <ul style="margin: 0; padding-left: 20px; color: #666; font-size: 14px; line-height: 1.8;">
+        ${item.facilities.map(f => `<li>✓ ${f}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📍 Informasi Ruangan</h3>
+      <div style="font-size: 14px; color: #666; line-height: 1.8;">
+        <div><strong>Lantai:</strong> ${item.floor}</div>
+        <div><strong>Kapasitas:</strong> ${item.capacity} orang</div>
+        <div><strong>Kategori:</strong> ${item.category}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">⚠️ Peraturan Penggunaan</h3>
+      <ul style="margin: 0; padding-left: 20px; color: #666; font-size: 14px; line-height: 1.8;">
+        ${item.rules.map(r => `<li>• ${r}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div style="padding: 16px 0;">
+      <button class="btn btn-primary btn-block" onclick="goToRuanganForm()">
+        📅 Pesan Ruangan
+      </button>
+      <button class="btn btn-secondary btn-block" onclick="loadPage('pages/ruangan/list.html')">
+        Kembali ke Daftar
+      </button>
+    </div>
+  `;
+}
+
+function goToRuanganForm() {
+  loadPage('pages/ruangan/form.html');
+}
+
+renderDetail();
+</script>

@@ -1,0 +1,123 @@
+<div class="page-wrapper">
+  <div class="navbar" style="display: flex; justify-content: space-between; align-items: center;">
+    <button onclick="history.back()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">←</button>
+    <h1 class="navbar-title" style="margin: 0;">Detail Barang</h1>
+    <div style="width: 24px;"></div>
+  </div>
+
+  <div class="page-content" style="padding: 16px;">
+    <!-- Item Detail Content will be populated here -->
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<script>
+// Mock detailed data
+const barangDetailData = {
+  1: {
+    id: 1,
+    name: 'Proyektor 2K',
+    category: 'Elektronik',
+    status: 'Tersedia',
+    location: 'Ruang A1',
+    image: '📽️',
+    description: 'Proyektor 2K dengan brightness 3000 lumens, cocok untuk presentasi di ruangan besar',
+    specs: [
+      'Brightness: 3000 ANSI Lumens',
+      'Resolution: 2560 x 1600',
+      'Contrast Ratio: 10000:1',
+      'Connectivity: HDMI, VGA, Wireless'
+    ],
+    borrowCount: 12,
+    lastBorrow: '2025-11-15 10:00',
+    condition: 'Sangat Baik',
+    manualUrl: '#'
+  },
+  2: {
+    id: 2,
+    name: 'Microphone Set',
+    category: 'Elektronik',
+    status: 'Tersedia',
+    location: 'Ruang A2',
+    image: '🎤',
+    description: 'Set microphone profesional dengan 2 wireless mics dan receiver',
+    specs: [
+      'Tipe: Wireless (UHF)',
+      'Frequency Response: 50Hz - 16kHz',
+      'Battery Life: 8 hours',
+      'Range: 100 meter'
+    ],
+    borrowCount: 25,
+    lastBorrow: '2025-11-14 15:30',
+    condition: 'Sangat Baik',
+    manualUrl: '#'
+  }
+};
+
+// Render detail
+function renderDetail() {
+  const barangId = localStorage.getItem('selected_barang_id') || '1';
+  const item = barangDetailData[barangId];
+
+  if (!item) {
+    document.getElementById('detail-content').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">❌</div>
+        <div class="empty-state-title">Barang Tidak Ditemukan</div>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="card" style="margin-top: 0;">
+      <div style="text-align: center; font-size: 64px; margin: 20px 0;">
+        ${item.image}
+      </div>
+      <h2 class="card-title" style="text-align: center; margin: 16px 0;">${item.name}</h2>
+      <p style="text-align: center; color: #999; margin: 0;">
+        <span class="badge ${item.status === 'Tersedia' ? 'badge-approved' : 'badge-pending'}">
+          ${item.status}
+        </span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📝 Deskripsi</h3>
+      <p class="card-body">${item.description}</p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">🔧 Spesifikasi</h3>
+      <ul style="margin: 0; padding-left: 20px; color: #666; font-size: 14px; line-height: 1.8;">
+        ${item.specs.map(spec => `<li>${spec}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📍 Informasi</h3>
+      <div style="font-size: 14px; color: #666; line-height: 1.8;">
+        <div><strong>Lokasi:</strong> ${item.location}</div>
+        <div><strong>Kondisi:</strong> ${item.condition}</div>
+        <div><strong>Total Peminjam:</strong> ${item.borrowCount} kali</div>
+        <div><strong>Peminjam Terakhir:</strong> ${item.lastBorrow}</div>
+      </div>
+    </div>
+
+    <div style="padding: 16px 0;">
+      <button class="btn btn-primary btn-block" onclick="goToBarangForm()">
+        📋 Ajukan Peminjaman
+      </button>
+      <button class="btn btn-secondary btn-block" onclick="loadPage('pages/barang/list.html')">
+        Kembali ke Daftar
+      </button>
+    </div>
+  `;
+}
+
+function goToBarangForm() {
+  loadPage('pages/barang/form.html');
+}
+
+renderDetail();
+</script>

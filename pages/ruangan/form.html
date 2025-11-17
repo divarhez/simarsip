@@ -1,0 +1,197 @@
+<div class="page-wrapper">
+  <div class="navbar" style="display: flex; justify-content: space-between; align-items: center;">
+    <button onclick="history.back()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">←</button>
+    <h1 class="navbar-title" style="margin: 0;">Pesan Ruangan</h1>
+    <div style="width: 24px;"></div>
+  </div>
+
+  <div class="page-content" style="padding: 16px;">
+    <form id="form-peminjaman-ruangan" onsubmit="submitRuanganForm(event)">
+      <div class="card">
+        <h3 class="card-title">📍 Ruangan</h3>
+        <div class="form-group">
+          <label>Nama Ruangan</label>
+          <input type="text" id="ruangan-name" readonly value="Ruang Seminar A" style="background: #f5f5f5;">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">👤 Data Pemesanan</h3>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="pemesana-name" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="pemesana-email" placeholder="Masukkan email" required>
+        </div>
+
+        <div class="form-group">
+          <label>NPM</label>
+          <input type="text" id="pemesana-npm" placeholder="Masukkan NPM" required>
+        </div>
+
+        <div class="form-group">
+          <label>Nomor Telepon</label>
+          <input type="tel" id="pemesana-phone" placeholder="Masukkan nomor telepon" required>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📅 Jadwal Pemakaian</h3>
+        <div class="form-group">
+          <label>Tanggal Pemakaian</label>
+          <input type="date" id="tanggal-pemakaian" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group" style="margin: 0;">
+            <label>Jam Mulai</label>
+            <input type="time" id="jam-mulai" required>
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label>Jam Selesai</label>
+            <input type="time" id="jam-selesai" required>
+          </div>
+        </div>
+
+        <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; font-size: 13px; color: #0066cc; margin-top: 12px;">
+          ℹ️ Durasi: <span id="durasi-text">--</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📝 Keterangan</h3>
+        <div class="form-group">
+          <label>Acara / Kegiatan</label>
+          <input type="text" id="acara" placeholder="Contoh: Workshop Photography, Meeting Divisi, dll" required>
+        </div>
+
+        <div class="form-group">
+          <label>Deskripsi Lengkap</label>
+          <textarea id="deskripsi" placeholder="Jelaskan detail acara yang akan dilakukan di ruangan ini" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Estimasi Peserta</label>
+          <input type="number" id="estimasi-peserta" placeholder="Berapa banyak peserta?" min="1" max="999" required>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🛠️ Kebutuhan Tambahan</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="need-projector" value="Proyektor">
+            <span style="margin-left: 8px; font-size: 14px;">Proyektor</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="need-sound" value="Sound System">
+            <span style="margin-left: 8px; font-size: 14px;">Sound System</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="need-catering" value="Catering">
+            <span style="margin-left: 8px; font-size: 14px;">Catering / Snack</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="need-parking" value="Parkir Khusus">
+            <span style="margin-left: 8px; font-size: 14px;">Area Parkir Khusus</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">⚠️ Perjanjian</h3>
+        <div style="font-size: 13px; color: #666; line-height: 1.8; margin-bottom: 12px;">
+          <p>✓ Saya telah membaca peraturan penggunaan ruangan</p>
+          <p>✓ Saya bertanggung jawab atas kebersihan dan keamanan ruangan</p>
+          <p>✓ Saya akan mengembalikan ruangan dalam kondisi semula</p>
+        </div>
+        <div class="form-group">
+          <input type="checkbox" id="agree-terms" required>
+          <label for="agree-terms" style="display: inline; margin-left: 8px;">Saya setuju dengan syarat dan ketentuan</label>
+        </div>
+      </div>
+
+      <div style="padding: 16px 0;">
+        <button type="submit" class="btn btn-primary btn-block">
+          ✅ Kirim Pesanan
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" onclick="loadPage('pages/ruangan/list.html')">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Calculate duration
+document.addEventListener('DOMContentLoaded', function() {
+  const jamMulai = document.getElementById('jam-mulai');
+  const jamSelesai = document.getElementById('jam-selesai');
+  
+  function updateDuration() {
+    if (jamMulai.value && jamSelesai.value) {
+      const start = new Date(`2025-01-01T${jamMulai.value}`);
+      const end = new Date(`2025-01-01T${jamSelesai.value}`);
+      const duration = (end - start) / (1000 * 60 * 60);
+      
+      if (duration > 0) {
+        const jam = Math.floor(duration);
+        const menit = Math.round((duration - jam) * 60);
+        document.getElementById('durasi-text').textContent = `${jam}h ${menit}m`;
+      } else {
+        document.getElementById('durasi-text').textContent = 'Jam tidak valid';
+      }
+    }
+  }
+
+  jamMulai.addEventListener('change', updateDuration);
+  jamSelesai.addEventListener('change', updateDuration);
+
+  // Auto-fill user data
+  const userData = JSON.parse(localStorage.getItem('simarsip_user_data')) || {};
+  if (userData.name) document.getElementById('pemesana-name').value = userData.name;
+  if (userData.email) document.getElementById('pemesana-email').value = userData.email;
+  if (userData.npm) document.getElementById('pemesana-npm').value = userData.npm;
+});
+
+function submitRuanganForm(event) {
+  event.preventDefault();
+
+  const additionalNeeds = [];
+  if (document.getElementById('need-projector').checked) additionalNeeds.push('Proyektor');
+  if (document.getElementById('need-sound').checked) additionalNeeds.push('Sound System');
+  if (document.getElementById('need-catering').checked) additionalNeeds.push('Catering');
+  if (document.getElementById('need-parking').checked) additionalNeeds.push('Parkir Khusus');
+
+  const formData = {
+    id: 'RUANGAN-' + Date.now(),
+    type: 'Ruangan',
+    ruangan: document.getElementById('ruangan-name').value,
+    pemesana: document.getElementById('pemesana-name').value,
+    email: document.getElementById('pemesana-email').value,
+    npm: document.getElementById('pemesana-npm').value,
+    phone: document.getElementById('pemesana-phone').value,
+    tanggalPemakaian: document.getElementById('tanggal-pemakaian').value,
+    jamMulai: document.getElementById('jam-mulai').value,
+    jamSelesai: document.getElementById('jam-selesai').value,
+    acara: document.getElementById('acara').value,
+    deskripsi: document.getElementById('deskripsi').value,
+    estimasiPeserta: document.getElementById('estimasi-peserta').value,
+    kebutuhanTambahan: additionalNeeds,
+    status: 'Pending',
+    createdAt: new Date().toISOString()
+  };
+
+  // Simpan ke localStorage
+  let allRequests = JSON.parse(localStorage.getItem('simarsip_all_requests')) || [];
+  allRequests.push(formData);
+  localStorage.setItem('simarsip_all_requests', JSON.stringify(allRequests));
+
+  alert('✅ Pesanan ruangan berhasil dikirim!\nNo. Pesanan: ' + formData.id);
+  loadPage('pages/requests/list.html');
+}
+</script>
